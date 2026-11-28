@@ -17,6 +17,7 @@ Node.js 20.9 o superior, npm, una instancia TiDB Cloud Starter compatible con My
 - `backend-marketplace/src/controllers/product.controller.js`: CRUD y validaciones.
 - `backend-marketplace/src/routes/products.js`: cinco endpoints.
 - `backend-marketplace/src/app.js` y `server.js`: middleware y arranque.
+- `backend-marketplace/database/schema.sql`: creación opcional de la base y tabla, compatible con el modelo.
 - `backend-marketplace/database/seed.sql`: cinco productos, carga repetible sin duplicar nombres.
 - `frontend-marketplace/app`: inicio, detalle y administración.
 - `frontend-marketplace/components`: navegación, pie e ilustraciones.
@@ -106,3 +107,7 @@ La prueba de integración realiza solicitudes HTTP y verifica con Sequelize la c
 https://github.com/luisdionicio-lgtm/LAB15-BACKEND-FRONTEND
 
 Los .gitignore excluyen .env, .env.local, node_modules, .next, compilaciones y logs. Se incluyen .env.example y package-lock.json para reproducir la instalación.
+
+## Evidencias
+
+[Word del laboratorio con capturas](docs/GLAB-S15-EAREVALO-2026-1-COMPLETADO.docx). Las capturas originales están en `docs/capturas`. Incluyen la consulta SQL en TiDB Cloud, código en VS Code, ejecución de ambos servidores, Thunder Client y operaciones desde el frontend.

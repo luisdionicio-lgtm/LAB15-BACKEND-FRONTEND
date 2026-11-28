@@ -1,0 +1,32 @@
+{
+  "database": "marketplace_lab15",
+  "count": 5,
+  "seedRerun": "PASS",
+  "products": [
+    {
+      "id": 1,
+      "nombre": "Laptop Lenovo IdeaPad",
+      "precio": "2499.90"
+    },
+    {
+      "id": 2,
+      "nombre": "Mouse inalámbrico Logitech",
+      "precio": "89.90"
+    },
+    {
+      "id": 3,
+      "nombre": "Monitor Samsung 24 pulgadas",
+      "precio": "649.90"
+    },
+    {
+      "id": 4,
+      "nombre": "Audífonos Bluetooth",
+      "precio": "149.90"
+    },
+    {
+      "id": 5,
+      "nombre": "Teclado mecánico",
+      "precio": "259.90"
+    }
+  ]
+}

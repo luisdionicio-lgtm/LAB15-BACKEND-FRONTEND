@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3001/api
-@productId = 1
+@productId = REEMPLAZAR_CON_ID_DEL_POST
 
 ### Listar
 GET {{baseUrl}}/products

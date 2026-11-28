@@ -1,0 +1,150 @@
+[
+  {
+    "file": "01-tidb-conexion.png",
+    "sha256": "949cacae5b276fb1ed582345e9d36f9a76d55bd139e107155eba734b2aa574bd"
+  },
+  {
+    "file": "02-tidb-productos.png",
+    "sha256": "130ac189f23ecb720fe13b9759964385408ee06ab6ddf639387b30597ed59e74"
+  },
+  {
+    "file": "03-vscode-conexion.png",
+    "sha256": "066ef2cba793956d6c78d927bf8a735acddc4eed721c68be18079d87eb5a8758"
+  },
+  {
+    "file": "04-backend-npm-dev.png",
+    "sha256": "0755af407045dc5287af5f32c85ce93cec10a6d1bff4609cbae01aec0f3c7dac"
+  },
+  {
+    "file": "05-thunder-get.png",
+    "sha256": "95d28917d3c690dd48c74b5f14f51b354daac019295ece199c888e1d67e8e6b8"
+  },
+  {
+    "file": "06-thunder-get-id.png",
+    "sha256": "a6149a59f295ce9ac0bf8349d2744c0bb657a15e80f4f99329d0793a1cc975f5"
+  },
+  {
+    "file": "07-thunder-post.png",
+    "sha256": "11ec99d302b8a5a5f4aa3fcb53bbed96a24e4912137c630ca3777bfd16fbacef"
+  },
+  {
+    "file": "08-thunder-put.png",
+    "sha256": "ccc697fcc0d7844c4983f2c8e28362e226fa3c658a3259c38f4468c0f229191b"
+  },
+  {
+    "file": "09-thunder-delete.png",
+    "sha256": "bfe9873180a63229459d05248bcd0e65367017ab79b8a9e151ba354af685edee"
+  },
+  {
+    "file": "10-inicio.jpg",
+    "sha256": "a39166f97de78a36262c25759198853636d87bf40e18a79b1f22b123606b1c16"
+  },
+  {
+    "file": "11-detalle.jpg",
+    "sha256": "53c32b956c366c0f3142cbd95a60cc85bb57826ef9bffa6bcdd05a3e2f44c5a0"
+  },
+  {
+    "file": "12-administracion.jpg",
+    "sha256": "37cf55841f2de60250ecb3c2004c608719ccf001ef9bcdd3722ffdd5547a2294"
+  },
+  {
+    "file": "13-admin-registro.jpg",
+    "sha256": "f1c34bc4877927b139c7eaa4c6c73ff8ec47b9068551de070cb8c2bc002d6518"
+  },
+  {
+    "file": "14-admin-edicion.jpg",
+    "sha256": "3c705961c90bf92745199e0bfb050537e77a6f266158024c46a192fcf93faf5c"
+  },
+  {
+    "file": "15-admin-confirmacion.jpg",
+    "sha256": "7dbaee9a615b92cf2d874354d79c779aff83c1d87606198f64e680da0397ed5b"
+  },
+  {
+    "file": "16-admin-eliminado.jpg",
+    "sha256": "8639cf704bf852469cb337f8b2df4e496f88c34fa0b468d0f1092a06a1b646c7"
+  },
+  {
+    "file": "17-movil.jpg",
+    "sha256": "f96add8944de34170500fbf02a58f97c4f5eef64f4cf8df79275035aabad86c2"
+  },
+  {
+    "file": "18-vscode-npm-dev-ambos.png",
+    "sha256": "ba972660e4f4c2facb56631664c105699d095ec96a85477d2ad94d31af921e36"
+  },
+  {
+    "file": "19-vscode-modelo.png",
+    "sha256": "f2fd7c290cc65bce07f348a1c2d138e11dcd43e164633fd0a9530d6156bada00"
+  },
+  {
+    "file": "20-vscode-servidor.png",
+    "sha256": "2e0c45590deba3f3c14fdeefac0040461f3c4e425513b118374bd8485edd4a63"
+  },
+  {
+    "file": "21-vscode-script-sql.png",
+    "sha256": "4b8fceb2214021577a237860ae11a2deec8156dc4b31f7ca4507a235b6ad3a37"
+  },
+  {
+    "file": "22-vscode-controlador.png",
+    "sha256": "1823ee2c5df4cc737ff91960ace9e758ea61f373a3f846c70f05913cf51c36cf"
+  },
+  {
+    "file": "23-vscode-inicio.png",
+    "sha256": "18f2891339fe3f3597477c54c6a24f2efa2abae24699872c59209090e6f88ed3"
+  },
+  {
+    "file": "24-vscode-admin.png",
+    "sha256": "087e86be86a7fb1bcf00935d3f714e12e4a084566105a18483ce2ebf55ac7187"
+  },
+  {
+    "file": "25-vscode-gitignore.png",
+    "sha256": "aa0f2779320bc0c494f2db0ee8e05d77731aa673be60505c4247892e3b93a3d8"
+  },
+  {
+    "file": "26-vscode-package-backend.png",
+    "sha256": "ebcb292cc7138b3166129901af7fd5145962c4de99ca92be30ce934c7ed1a616"
+  },
+  {
+    "file": "27-vscode-rutas.png",
+    "sha256": "346a2f4d54c367ade71cbb8e611bd1831c8454ab6110769cb65b0a4dc45ac9c1"
+  },
+  {
+    "file": "28-vscode-app-backend.png",
+    "sha256": "0df91d152ef396f80c92c5e14c38dc6d4dc0dd7ff83adbd2bec17624b7517b2f"
+  },
+  {
+    "file": "29-vscode-tipos.png",
+    "sha256": "6174d4fcdf9fadc71747b663e6e61018b69ac09362b5ed30330243ec4dd87aab"
+  },
+  {
+    "file": "30-vscode-navbar.png",
+    "sha256": "a04b5fcc6487490bf11c6b83c4a0e1ede3ce8c0343f89652b8d72f711108a559"
+  },
+  {
+    "file": "31-vscode-footer.png",
+    "sha256": "140f5af65d03c016508d137bfb7bc6dcb0b8959d69d3557e69f6dcb82fda9825"
+  },
+  {
+    "file": "32-vscode-layout.png",
+    "sha256": "a845d29b2de50c0585093a36de6cd179c3b4156a2e2efe988172faead89c148c"
+  },
+  {
+    "file": "33-vscode-detalle.png",
+    "sha256": "e53291ff9da561b91e479c097a2de5f1e23e189bec9f7ffb5beeb0af46421533"
+  },
+  {
+    "file": "34-vscode-api-fetch.png",
+    "sha256": "a9bea762054b7b232710c07f4d1d6c22c9a32abcd6ab06c4eb7310a3f0138752"
+  },
+  {
+    "file": "35-vscode-env-ejemplo.png",
+    "sha256": "3a93ad049ac6cc656badecb62a7796ff2117ccb2a95389f4e507affdb6e578bb"
+  },
+  {
+    "file": "36-vscode-package-frontend.png",
+    "sha256": "f8f955bad9eeff1db41147b9e9dc4414080c8c675aadad386f681e5102903ba3"
+  },
+  {
+    "file": "37-vscode-resultados-pruebas.png",
+    "sha256": "44f4df155637ffdc6007c1e9f9904dc8040a155ab78fffbb8fba307b7217f9f5"
+  }
+]
