@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-28T17:24:00.128Z",
-  "target": "http://localhost:3001/api",
+  "date": "2026-11-28T19:34:32.395Z",
+  "target": "https://nexo-marketplace-luis.onrender.com/api",
   "database": "TiDB Cloud / marketplace_lab15",
   "tls": "rejectUnauthorized=true",
   "results": [
@@ -105,7 +105,7 @@
     {
       "test": "ADMIN actualiza",
       "method": "PUT",
-      "route": "/products/60001",
+      "route": "/products/90004",
       "status": 200,
       "result": "PASS"
     },
@@ -140,14 +140,14 @@
     {
       "test": "ADMIN elimina",
       "method": "DELETE",
-      "route": "/products/60001",
+      "route": "/products/90004",
       "status": 200,
       "result": "PASS"
     },
     {
       "test": "Eliminado devuelve 404",
       "method": "GET",
-      "route": "/products/60001",
+      "route": "/products/90004",
       "status": 404,
       "result": "PASS"
     },

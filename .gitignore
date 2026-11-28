@@ -12,3 +12,11 @@
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+**/.vercel/
+**/.render/
+**/coverage/
+**/*.pem
+**/*.key
+**/tokens*.json
+**/*-PRIVADO.docx
+**/*credenciales*

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-28T19:30:52.537Z",
+  "target": "https://nexo-tech-marketplace-luis.vercel.app",
+  "results": [
+    {
+      "role": "CUSTOMER",
+      "login": 200,
+      "catalog": 200,
+      "detail": 200,
+      "admin": 307,
+      "tokenHidden": true,
+      "httpOnly": true,
+      "logout": 200,
+      "result": "PASS"
+    },
+    {
+      "role": "ADMIN",
+      "login": 200,
+      "catalog": 200,
+      "detail": 200,
+      "admin": 200,
+      "tokenHidden": true,
+      "httpOnly": true,
+      "logout": 200,
+      "result": "PASS"
+    }
+  ]
+}

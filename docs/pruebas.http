@@ -1,31 +1,43 @@
-@baseUrl = http://localhost:3001/api
-@productId = REEMPLAZAR_CON_ID_DEL_POST
+# Completar variables de forma privada; no guardar tokens ni contraseñas en Git.
+@baseUrl = https://nexo-marketplace-luis.onrender.com/api
+@token = REEMPLAZAR_PRIVADAMENTE
+@productId = REEMPLAZAR_CON_ID_POST
 
-### Listar
+### Login (usar correo y contraseña entregados en el Word privado)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"email":"REEMPLAZAR","password":"REEMPLAZAR"}
+
+### Listado autenticado
 GET {{baseUrl}}/products
+Authorization: Bearer {{token}}
 
-### Consultar
-GET {{baseUrl}}/products/{{productId}}
+### Categorías
+GET {{baseUrl}}/categories
+Authorization: Bearer {{token}}
 
-### Crear producto temporal (copiar ID de respuesta)
+### Filtro
+GET {{baseUrl}}/products?category=2
+Authorization: Bearer {{token}}
+
+### Crear ADMIN (CUSTOMER recibe 403)
 POST {{baseUrl}}/products
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
-{
-  "nombre": "Producto temporal Thunder Client",
-  "precio": 199.9,
-  "descripcion": "Registro de prueba del laboratorio 15."
-}
+{"nombre":"Producto temporal Thunder","precio":79.90,"descripcion":"Prueba desechable","CategoryId":2,"ImageUrl":"/products/mouse.png"}
 
-### Editar solo el ID temporal creado
+### Editar ADMIN
 PUT {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
-{
-  "nombre": "Producto temporal Thunder Client",
-  "precio": 229.9,
-  "descripcion": "Registro de prueba del laboratorio 15."
-}
+{"nombre":"Producto temporal Thunder","precio":99.90,"descripcion":"Actualizado","CategoryId":2,"ImageUrl":"/products/mouse.png"}
 
-### Eliminar solo el ID temporal creado
+### Eliminar únicamente el temporal propio
 DELETE {{baseUrl}}/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### Sin token debe recibir 401
+GET {{baseUrl}}/products

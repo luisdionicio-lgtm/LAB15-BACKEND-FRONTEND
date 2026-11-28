@@ -59,3 +59,29 @@ La integración valida autenticación, matriz de permisos, registro CUSTOMER, ca
 El Word está en `docs/`; capturas de la etapa principal en `docs/capturas` y de la tarea en `docs/capturas-tarea`. Las contraseñas de demostración se entregan únicamente en el Word privado, nunca en la copia pública. Fotografías de fabricantes y fuentes en `frontend-marketplace/public/products/sources.json`, con uso académico. Portada generada para esta demostración; productos y precios son datos de prueba, sin pago ni compra real.
 
 `.gitignore` excluye credenciales, dependencias, compilaciones, logs y ajustes locales. Se versionan los ejemplos vacíos y los archivos package-lock para reproducir la instalación.
+
+## Estructura y configuración de TiDB
+
+- `backend-marketplace/src`: configuración TLS, modelos Sequelize, middleware, rutas y controladores.
+- `backend-marketplace/database`: migración aditiva, esquema y cinco productos de prueba.
+- `frontend-marketplace/app`: páginas, proxy de API y rutas protegidas.
+- `frontend-marketplace/components`, `types`, `lib`: interfaz, contratos y sesión.
+- `docs`: Word público, solicitudes, resultados y capturas.
+
+En SQL Editor crear `CREATE DATABASE IF NOT EXISTS marketplace_lab15;`. Obtener los parámetros reales desde Connect de TiDB Cloud y completar DB_HOST, DB_PORT=4000, DB_NAME, DB_USER, DB_PASSWORD y DB_SSL=true. Autorizar el acceso de red correspondiente en TiDB y ejecutar `npm run seed`. Sequelize comprueba la conexión mediante authenticate antes de iniciar. No desactivar la verificación de certificados.
+
+## Aplicación desplegada
+
+- Frontend: https://nexo-tech-marketplace-luis.vercel.app
+- Estado del backend: https://nexo-marketplace-luis.onrender.com/health
+
+## Problemas frecuentes
+
+- Error de conexión: revisar host, usuario completo, contraseña, base y acceso de red en TiDB; las claves solo van en el backend.
+- 401: iniciar sesión de nuevo; el token caduca a las dos horas.
+- 403 en administración: usar una cuenta ADMIN. El registro público siempre crea CUSTOMER.
+- 403 por CORS: comprobar que FRONTEND_ORIGIN contiene el dominio exacto sin barra final y volver a desplegar Render al modificarlo.
+- Servidor iniciando: esperar el arranque de la instancia gratuita y reintentar.
+- Puerto local ocupado: cerrar el servidor anterior o ajustar PORT y API_URL.
+
+La auditoría npm del backend reporta dos avisos moderados relacionados con uuid transitivo de Sequelize, sin avisos altos ni críticos. No se aplicó una regresión automática a Sequelize 3 ni se desactivaron controles de seguridad. El proyecto usa IDs enteros para los productos.

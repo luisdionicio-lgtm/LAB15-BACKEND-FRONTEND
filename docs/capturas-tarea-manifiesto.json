@@ -1,0 +1,127 @@
+[
+  {
+    "file": "capturas-tarea/01-api-render.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/02-sql-productos-categorias.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/03-sql-usuarios-roles.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/04-thunder-401.png",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/05-vercel-desplegado.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/06-login-produccion.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/07-thunder-customer-get.png",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/08-tienda-completa.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/09-portada.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/10-catalogo.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/11-filtro-perifericos.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/12-thunder-customer-403.png",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/13-customer-admin-denegado.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/14-detalle.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/15-render-live.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/16-admin-produccion.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/17-admin-registrado.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/18-admin-editado.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/19-admin-confirmacion.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/20-admin-eliminado.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/21-thunder-admin-post.png",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/22-registro.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/23-thunder-admin-put.png",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/24-render-cors.jpg",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  },
+  {
+    "file": "capturas-tarea/25-thunder-admin-delete.png",
+    "type": "captura real de ejecución",
+    "stage": "TAREA"
+  }
+]

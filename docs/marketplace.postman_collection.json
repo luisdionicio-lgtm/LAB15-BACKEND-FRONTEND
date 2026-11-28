@@ -1,19 +1,56 @@
 {
   "info": {
-    "name": "Lab15 Mini Marketplace",
+    "name": "NEXO Lab15 y TAREA",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3001/api"
+      "value": "https://nexo-marketplace-luis.onrender.com/api"
     },
     {
       "key": "productId",
       "value": "REEMPLAZAR_CON_ID_DEL_POST"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
     }
   ],
   "item": [
+    {
+      "name": "Login ADMIN o CUSTOMER y copiar data.token",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
     {
       "name": "Listar",
       "request": {
@@ -53,7 +90,7 @@
         "url": "{{baseUrl}}/products",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Producto temporal Thunder Client\",\n  \"precio\": 199.9,\n  \"descripcion\": \"Registro de prueba del laboratorio 15.\"\n}",
+          "raw": "{\n  \"nombre\": \"Producto temporal Thunder Client\",\n  \"precio\": 199.9,\n  \"descripcion\": \"Registro de prueba del laboratorio 15.\",\n  \"CategoryId\": 2,\n  \"ImageUrl\": \"/products/mouse.png\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -75,7 +112,7 @@
         "url": "{{baseUrl}}/products/{{productId}}",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nombre\": \"Producto temporal Thunder Client\",\n  \"precio\": 229.9,\n  \"descripcion\": \"Registro de prueba del laboratorio 15.\"\n}",
+          "raw": "{\n  \"nombre\": \"Producto temporal Thunder Client\",\n  \"precio\": 229.9,\n  \"descripcion\": \"Registro de prueba del laboratorio 15.\",\n  \"CategoryId\": 2,\n  \"ImageUrl\": \"/products/mouse.png\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -96,6 +133,37 @@
         ],
         "url": "{{baseUrl}}/products/{{productId}}"
       }
+    },
+    {
+      "name": "Identidad y rol",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Categorías",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/categories"
+      }
+    },
+    {
+      "name": "Filtrar categoría",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?category=2"
+      }
     }
-  ]
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
 }
