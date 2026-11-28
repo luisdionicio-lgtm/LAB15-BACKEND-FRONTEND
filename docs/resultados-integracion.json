@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-28T16:30:10.139Z",
+  "database": "TiDB Cloud Starter / marketplace_lab15",
+  "tls": "rejectUnauthorized=true",
+  "results": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3001/api/products",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3001/api/products/1",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3001/api/products",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3001/api/products/30003",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3001/api/products",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3001/api/products",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3001/api/products/abc",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3001/api/products/30003",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3001/api/products/30003",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "method": "PUT",
+      "url": "http://localhost:3001/api/products/30003",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3001/api/products/30003",
+      "status": 404,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:3001/api
+@productId = 1
+
+### Listar
+GET {{baseUrl}}/products
+
+### Consultar
+GET {{baseUrl}}/products/{{productId}}
+
+### Crear producto temporal (copiar ID de respuesta)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "nombre": "Producto temporal Thunder Client",
+  "precio": 199.9,
+  "descripcion": "Registro de prueba del laboratorio 15."
+}
+
+### Editar solo el ID temporal creado
+PUT {{baseUrl}}/products/{{productId}}
+Content-Type: application/json
+
+{
+  "nombre": "Producto temporal Thunder Client",
+  "precio": 229.9,
+  "descripcion": "Registro de prueba del laboratorio 15."
+}
+
+### Eliminar solo el ID temporal creado
+DELETE {{baseUrl}}/products/{{productId}}

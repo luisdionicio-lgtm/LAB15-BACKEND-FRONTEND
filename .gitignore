@@ -1,0 +1,14 @@
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/*.tsbuildinfo
+**/next-env.d.ts
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
