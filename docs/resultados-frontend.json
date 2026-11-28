@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28T16:47:24.529Z",
+  "checks": [
+    {
+      "url": "http://localhost:3001/api/products",
+      "httpStatus": 200,
+      "expectedContent": "Mouse inalámbrico Logitech",
+      "result": "PASS"
+    },
+    {
+      "url": "http://localhost:3000",
+      "httpStatus": 200,
+      "expectedContent": "Monitor Samsung 24 pulgadas",
+      "result": "PASS"
+    },
+    {
+      "url": "http://localhost:3000/admin",
+      "httpStatus": 200,
+      "expectedContent": "Administración de productos",
+      "result": "PASS"
+    },
+    {
+      "url": "http://localhost:3000/products/1",
+      "httpStatus": 200,
+      "expectedContent": "Laptop Lenovo IdeaPad",
+      "result": "PASS"
+    },
+    {
+      "url": "http://localhost:3000/products/99999999",
+      "httpStatus": 200,
+      "expectedContent": "Producto o página no encontrado",
+      "result": "PASS"
+    }
+  ],
+  "note": "Next.js devuelve HTTP 200 para un not-found en una respuesta con streaming. Se verifica el contenido de la pantalla de producto inexistente; el backend devuelve 404, comprobado en las pruebas de integración."
+}
