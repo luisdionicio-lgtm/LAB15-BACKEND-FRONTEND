@@ -110,4 +110,4 @@ Los .gitignore excluyen .env, .env.local, node_modules, .next, compilaciones y l
 
 ## Evidencias
 
-[Word del laboratorio con capturas](docs/GLAB-S15-EAREVALO-2026-1-COMPLETADO.docx). Las capturas originales están en `docs/capturas`. Incluyen la consulta SQL en TiDB Cloud, código en VS Code, ejecución de ambos servidores, Thunder Client y operaciones desde el frontend.
+[Word del laboratorio con capturas](docs/GLAB-S15-EAREVALO-2026-1-COMPLETADO.docx). Las capturas originales están en `docs/capturas`. Incluyen únicamente la configuración y consulta SQL en TiDB Cloud, pruebas CRUD en Thunder Client y el marketplace funcionando. El Word conserva los ejemplos de código de la guía original; se retiraron las capturas adicionales del código desarrollado.
