@@ -56,7 +56,7 @@ La integración valida autenticación, matriz de permisos, registro CUSTOMER, ca
 
 ## Evidencias y recursos
 
-El Word está en `docs/`; capturas de la etapa principal en `docs/capturas` y de la tarea en `docs/capturas-tarea`. Las contraseñas de demostración se entregan únicamente en el Word privado, nunca en la copia pública. Fotografías de fabricantes y fuentes en `frontend-marketplace/public/products/sources.json`, con uso académico. Portada generada para esta demostración; productos y precios son datos de prueba, sin pago ni compra real.
+El [Word de Dionicio Luis, período 2026-02](docs/GLAB-S15-DIONICIO-LUIS-2026-02.docx) está en `docs/`; capturas de la etapa principal en `docs/capturas` y de la tarea en `docs/capturas-tarea`. Las contraseñas de demostración se entregan únicamente en el Word privado, nunca en la copia pública. Fotografías de fabricantes y fuentes en `frontend-marketplace/public/products/sources.json`, con uso académico. Portada generada para esta demostración; productos y precios son datos de prueba, sin pago ni compra real.
 
 `.gitignore` excluye credenciales, dependencias, compilaciones, logs y ajustes locales. Se versionan los ejemplos vacíos y los archivos package-lock para reproducir la instalación.
 
