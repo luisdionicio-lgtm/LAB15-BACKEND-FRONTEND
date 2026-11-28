@@ -1,8 +1,10 @@
 const router = require("express").Router();
+const { authenticate, authorize } = require("../middleware/auth");
+router.use(authenticate);
 const controller = require("../controllers/product.controller");
 router.get("/", controller.getProducts);
 router.get("/:id", controller.getProductById);
-router.post("/", controller.createProduct);
-router.put("/:id", controller.updateProduct);
-router.delete("/:id", controller.deleteProduct);
+router.post("/", authorize("ADMIN"), controller.createProduct);
+router.put("/:id", authorize("ADMIN"), controller.updateProduct);
+router.delete("/:id", authorize("ADMIN"), controller.deleteProduct);
 module.exports = router;

@@ -3,9 +3,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Mini Marketplace | Tecnología a tu alcance",
+  title: "NEXO | Tecnología que te mueve",
   description:
-    "Explora nuestro catálogo y administra productos en Mini Marketplace.",
+    "Una nueva conexión con la tecnología. Descubre laptops, audio y periféricos en Nexo Tech Marketplace.",
 };
 export default function RootLayout({
   children,

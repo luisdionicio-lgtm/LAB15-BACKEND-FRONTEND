@@ -1,0 +1,47 @@
+{
+  "retrievedAt": "2026-11-28",
+  "purpose": "Educational Mini Marketplace catalog; illustrative product photography, no claim of affiliation.",
+  "assets": [
+    {
+      "file": "laptop.jpg",
+      "product": "Lenovo IdeaPad Slim 3 15AMN8",
+      "sourcePage": "https://psref.lenovo.com/Product/IdeaPad_Slim_3_15AMN8",
+      "originalUrl": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15AMN8/IdeaPad_Slim_3_15AMN8_Spec.PDF",
+      "method": "First 2000x2000 photograph on page 8 extracted losslessly using pdfimages",
+      "credit": "Lenovo",
+      "license": "Manufacturer copyrighted product media; no open license stated."
+    },
+    {
+      "file": "mouse.png",
+      "product": "Logitech M185",
+      "sourcePage": "https://www.logitech.com/en-us/shop/p/m185-wireless-mouse",
+      "originalUrl": "https://resource.logitech.com/content/dam/logitech/en/products/mice/m185/gallery/2025-update-assets/m185-grey-3qtr-angle-2.png",
+      "credit": "Logitech",
+      "license": "Manufacturer copyrighted product media; no open license stated."
+    },
+    {
+      "file": "monitor.jpg",
+      "product": "Samsung S33A 24-inch Full HD",
+      "sourcePage": "https://www.samsung.com/us/monitors/flat/s33a-series-24-sku-ls24a336nhnxza/",
+      "originalUrl": "https://images.samsung.com/is/image/samsung/p6pim/us/ls24a336nhnxza/gallery/us--ls24a336nhnxza-550300592?$product-details-jpg$",
+      "credit": "Samsung",
+      "license": "Manufacturer copyrighted product media; no open license stated."
+    },
+    {
+      "file": "headphones.png",
+      "product": "Sony WH-CH520",
+      "sourcePage": "https://www.sony.co.id/id/headphones/products/wh-ch520",
+      "originalUrl": "https://sony.scene7.com/is/image/sonyglobalsolutions/wh-ch520_Primary_image?%24categorypdpnav%24=&fmt=png-alpha",
+      "credit": "Sony",
+      "license": "Manufacturer copyrighted product media; no open license stated."
+    },
+    {
+      "file": "keyboard.jpg",
+      "product": "Keychron C3 Pro QMK/VIA Wired Mechanical Keyboard",
+      "sourcePage": "https://www.keychron.com/products/keychron-c3-pro-qmk-via-wired-mechanical-keyboard",
+      "originalUrl": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/C3-Pro-2.jpg?v=1693382018",
+      "credit": "Keychron",
+      "license": "Manufacturer copyrighted product media; no open license stated."
+    }
+  ]
+}

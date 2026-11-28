@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-28T17:24:00.128Z",
+  "target": "http://localhost:3001/api",
+  "database": "TiDB Cloud / marketplace_lab15",
+  "tls": "rejectUnauthorized=true",
+  "results": [
+    {
+      "test": "Sin sesión: listado bloqueado",
+      "method": "GET",
+      "route": "/products",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "test": "Token falsificado bloqueado",
+      "method": "GET",
+      "route": "/products",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "test": "Contraseña incorrecta",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 401,
+      "result": "PASS"
+    },
+    {
+      "test": "Login ADMIN",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "Login CUSTOMER",
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "Identidad verificada",
+      "method": "GET",
+      "route": "/auth/me",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "Categorías disponibles",
+      "method": "GET",
+      "route": "/categories",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "CUSTOMER consulta catálogo",
+      "method": "GET",
+      "route": "/products",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "CUSTOMER consulta detalle",
+      "method": "GET",
+      "route": "/products/1",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "Filtro por categoría",
+      "method": "GET",
+      "route": "/products?category=1",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "CUSTOMER no crea",
+      "method": "POST",
+      "route": "/products",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "test": "CUSTOMER no edita",
+      "method": "PUT",
+      "route": "/products/1",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "test": "CUSTOMER no elimina",
+      "method": "DELETE",
+      "route": "/products/1",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "test": "ADMIN crea con categoría e imagen",
+      "method": "POST",
+      "route": "/products",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "test": "ADMIN actualiza",
+      "method": "PUT",
+      "route": "/products/60001",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "Categoría inexistente rechazada",
+      "method": "POST",
+      "route": "/products",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "test": "Imagen insegura rechazada",
+      "method": "POST",
+      "route": "/products",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "test": "Precio inválido rechazado",
+      "method": "POST",
+      "route": "/products",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "test": "ID inválido rechazado",
+      "method": "GET",
+      "route": "/products/abc",
+      "status": 400,
+      "result": "PASS"
+    },
+    {
+      "test": "ADMIN elimina",
+      "method": "DELETE",
+      "route": "/products/60001",
+      "status": 200,
+      "result": "PASS"
+    },
+    {
+      "test": "Eliminado devuelve 404",
+      "method": "GET",
+      "route": "/products/60001",
+      "status": 404,
+      "result": "PASS"
+    },
+    {
+      "test": "Registro fuerza CUSTOMER pese a rol inyectado",
+      "method": "POST",
+      "route": "/auth/register",
+      "status": 201,
+      "result": "PASS"
+    },
+    {
+      "test": "Registro duplicado devuelve 409",
+      "method": "POST",
+      "route": "/auth/register",
+      "status": 409,
+      "result": "PASS"
+    },
+    {
+      "test": "Origen malicioso bloqueado",
+      "method": "GET",
+      "route": "/categories",
+      "status": 403,
+      "result": "PASS"
+    },
+    {
+      "test": "CORS permite frontend configurado",
+      "method": "GET",
+      "route": "/categories",
+      "status": 200,
+      "result": "PASS"
+    }
+  ]
+}

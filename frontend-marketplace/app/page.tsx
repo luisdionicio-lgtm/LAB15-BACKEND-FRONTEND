@@ -1,102 +1,119 @@
 import Link from "next/link";
-import ProductIllustration from "@/components/ProductIllustration";
-import { api, money } from "@/lib/api";
-import type { Product } from "@/types/product";
+import { requireUser, serverApi } from "@/lib/auth";
+import type { Product, Category } from "@/types/product";
+import Catalog from "@/components/Catalog";
+import Icon from "@/components/Icon";
 export const dynamic = "force-dynamic";
 export default async function Home() {
-  let products: Product[] = [];
-  let error = "";
+  await requireUser();
+  let products: Product[] = [],
+    categories: Category[] = [];
+  let error = false;
   try {
-    products = await api<Product[]>("/products");
+    [products, categories] = await Promise.all([
+      serverApi<Product[]>("/products"),
+      serverApi<Category[]>("/categories"),
+    ]);
   } catch {
-    error =
-      "No pudimos cargar los productos. Verifica que el backend esté disponible e inténtalo nuevamente.";
+    error = true;
   }
   return (
     <>
       <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">TU PRÓXIMO FAVORITO ESTÁ AQUÍ</span>
-            <h1>
-              Pequeños descubrimientos.
-              <br />
-              <em>Grandes posibilidades.</em>
-            </h1>
-            <p>
-              Tecnología que hace más fácil tu día. Explora nuestro catálogo y
-              encuentra lo que va contigo.
-            </p>
-            <a className="button light" href="#productos">
-              Explorar productos
-            </a>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-orbit" />
-            <div className="art-laptop">
-              <div className="art-screen">
-                <span>m.</span>
-                <small>ENCUENTRA TU PRÓXIMO FAVORITO</small>
-              </div>
-              <div className="art-base" />
-            </div>
-            <div className="art-tag">Una selección para ti</div>
-          </div>
-        </div>
-      </section>
-      <section className="container catalog" id="productos">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow blue">EXPLORA EL CATÁLOGO</span>
-            <h2>Descubre nuestros productos</h2>
-            <p>Lo que necesitas, en un solo lugar.</p>
-          </div>
-          <span className="count">{products.length} productos</span>
-        </div>
-        {error ? (
-          <div className="notice error" role="alert">
-            {error}
-            <p>
-              <Link href="/">Volver a intentar</Link>
-            </p>
-          </div>
-        ) : products.length === 0 ? (
-          <div className="empty">
-            Aún no hay productos. Pronto encontrarás novedades aquí.
-          </div>
-        ) : (
-          <div className="product-grid">
-            {products.map((product) => (
-              <article className="product-card" key={product.id}>
-                <div className="product-mark">
-                  <ProductIllustration name={product.nombre} />
-                </div>
-                <div className="card-body">
-                  <span className="product-ref">
-                    PRODUCTO #{String(product.id).padStart(3, "0")}
-                  </span>
-                  <h3>{product.nombre}</h3>
-                  <p>{product.descripcion || "Sin descripción disponible."}</p>
-                  <div className="card-bottom">
-                    <strong>{money(product.precio)}</strong>
-                    <Link href={`/products/${product.id}`}>Ver detalles</Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
-      <section className="container bottom-note">
-        <div>
-          <h3>Un catálogo que crece contigo</h3>
+        <div className="container hero-inner">
+          <span className="eyebrow">SELECCIÓN NEXO / 2026</span>
+          <h1>
+            Potencia lo
+            <br />
+            que te <em>mueve.</em>
+          </h1>
           <p>
-            Consulta todos los detalles antes de elegir tu próximo producto.
+            Tu espacio. Tu ritmo. Tu siguiente nivel.
+            <br />
+            Descubre tecnología hecha para seguirte.
           </p>
+          <a href="#productos" className="button lime">
+            Encuentra tu próximo favorito
+          </a>
+          <div className="hero-detail">
+            <span className="hero-line" />
+            BUEN DISEÑO. GRANDES POSIBILIDADES.
+          </div>
         </div>
-        <Link className="button secondary" href="/admin">
-          Gestionar catálogo
-        </Link>
+        <span className="hero-index">01 / THE NEXT CONNECTION</span>
+      </section>
+      <section className="brand-strip">
+        <div className="container">
+          <span>LAS MARCAS QUE TE MUEVEN</span>
+          <strong>Lenovo</strong>
+          <strong className="logitech">logitech</strong>
+          <strong>SAMSUNG</strong>
+          <strong>SONY</strong>
+          <strong>Keychron</strong>
+        </div>
+      </section>
+      <section className="container intro">
+        <div>
+          <span className="eyebrow dark">MENOS RUIDO. MÁS CONEXIÓN.</span>
+          <h2>
+            Tu próximo setup
+            <br />
+            empieza aquí<span>.</span>
+          </h2>
+        </div>
+        <p>
+          Herramientas que se sienten bien,
+          <br />
+          se ven mejor y van a tu ritmo.
+          <br />
+          Una selección para hacer más de lo que te gusta.
+        </p>
+      </section>
+      {error ? (
+        <div className="container notice error" role="alert">
+          El catálogo está iniciando. Recarga la página en unos segundos.
+        </div>
+      ) : (
+        <Catalog products={products} categories={categories} />
+      )}
+      <section className="container editorial">
+        <div>
+          <span className="eyebrow">TU ESPACIO, REIMAGINADO</span>
+          <h2>
+            Haz lugar
+            <br />
+            para lo que sigue.
+          </h2>
+          <p>
+            Desde tu primera idea hasta tu mejor proyecto.
+            <br />
+            Equipa tu día con una nueva perspectiva.
+          </p>
+          <Link className="button light" href="/#productos">
+            Arma tu próximo setup
+          </Link>
+        </div>
+        <div className="editorial-art">
+          <span>N.</span>
+          <small>CREATE YOUR NEXT.</small>
+        </div>
+      </section>
+      <section className="container values">
+        <div>
+          <Icon name="spark" size={28} />
+          <h3>Elegidos con intención</h3>
+          <p>Tecnología que suma a tu día.</p>
+        </div>
+        <div>
+          <Icon name="shield" size={28} />
+          <h3>Una conexión segura</h3>
+          <p>Tu cuenta y tu sesión, protegidas.</p>
+        </div>
+        <div>
+          <Icon name="box" size={28} />
+          <h3>Todos los detalles</h3>
+          <p>Compara, explora y encuentra tu favorito.</p>
+        </div>
       </section>
     </>
   );

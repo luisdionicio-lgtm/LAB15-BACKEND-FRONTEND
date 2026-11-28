@@ -15,6 +15,8 @@ const Product = sequelize.define(
       validate: { min: 0, max: 99999999.99 },
     },
     descripcion: { type: DataTypes.TEXT, allowNull: true },
+    CategoryId: { type: DataTypes.INTEGER, allowNull: true },
+    ImageUrl: { type: DataTypes.STRING(2048), allowNull: true },
   },
   { tableName: "products", timestamps: true },
 );

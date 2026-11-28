@@ -1,14 +1,16 @@
 require("dotenv").config({ quiet: true });
 const sequelize = require("./config/database");
 const app = require("./app");
-require("./models/Product");
+require("./models");
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
+  throw new Error("JWT_SECRET requiere al menos 32 caracteres.");
 async function start() {
   try {
     await sequelize.authenticate();
     console.log(
       "Conexión real con TiDB Cloud establecida mediante MySQL y TLS verificado.",
     );
-    await sequelize.sync();
+    await require("../database/prepare")();
     console.log("Tabla products sincronizada sin operaciones destructivas.");
     const server = app.listen(Number(process.env.PORT || 3001), () =>
       console.log(`Backend: http://localhost:${process.env.PORT || 3001}`),

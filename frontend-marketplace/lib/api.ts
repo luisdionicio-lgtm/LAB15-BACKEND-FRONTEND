@@ -1,9 +1,13 @@
 import type { ApiResponse } from "@/types/product";
 export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api";
-export const money = (value: number) =>
+  typeof window !== "undefined"
+    ? "/api"
+    : process.env.API_URL ||
+      process.env.NEXT_PUBLIC_API_URL ||
+      "http://localhost:3001/api";
+export const money = (n: number) =>
   new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN" }).format(
-    value,
+    n,
   );
 export async function api<T>(
   path: string,

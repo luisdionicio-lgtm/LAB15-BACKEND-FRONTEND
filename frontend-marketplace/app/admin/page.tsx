@@ -1,9 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api, money } from "@/lib/api";
-import type { Product } from "@/types/product";
-const emptyForm = { nombre: "", precio: "", descripcion: "" };
+import type { Product, Category } from "@/types/product";
+const emptyForm = {
+  nombre: "",
+  precio: "",
+  descripcion: "",
+  CategoryId: "",
+  ImageUrl: "",
+};
 export default function AdminPage() {
+  const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [editing, setEditing] = useState<number | null>(null);
@@ -22,9 +29,12 @@ export default function AdminPage() {
   }
   useEffect(() => {
     let active = true;
-    api<Product[]>("/products")
+    Promise.all([api<Product[]>("/products"), api<Category[]>("/categories")])
       .then((data) => {
-        if (active) setProducts(data);
+        if (active) {
+          setProducts(data[0]);
+          setCategories(data[1]);
+        }
       })
       .catch(() => {
         if (active)
@@ -62,6 +72,7 @@ export default function AdminPage() {
           ...form,
           nombre: form.nombre.trim(),
           precio: Number(form.precio),
+          CategoryId: Number(form.CategoryId),
         }),
       });
       setMessage(
@@ -85,6 +96,8 @@ export default function AdminPage() {
       nombre: product.nombre,
       precio: String(product.precio),
       descripcion: product.descripcion || "",
+      CategoryId: String(product.CategoryId || ""),
+      ImageUrl: product.ImageUrl || "",
     });
     setMessage("");
     setError("");
@@ -115,7 +128,7 @@ export default function AdminPage() {
     <section className="container admin page-space">
       <div className="section-heading">
         <div>
-          <span className="eyebrow blue">TU CATÁLOGO, BAJO CONTROL</span>
+          <span className="eyebrow blue">NEXO / CONTROL DEL CATÁLOGO</span>
           <h1>Administración de productos</h1>
           <p>Registra, edita y organiza los productos de tu marketplace.</p>
         </div>
@@ -184,6 +197,31 @@ export default function AdminPage() {
               placeholder="Características y detalles del producto"
               disabled={busy}
             />
+            <label htmlFor="category">
+              Categoría <span>*</span>
+            </label>
+            <select
+              id="category"
+              required
+              value={form.CategoryId}
+              onChange={(e) => setForm({ ...form, CategoryId: e.target.value })}
+              disabled={busy}
+            >
+              <option value="">Selecciona una categoría</option>
+              {categories.map((c) => (
+                <option value={c.id} key={c.id}>
+                  {c.nombre}
+                </option>
+              ))}
+            </select>
+            <label htmlFor="image-url">Imagen del producto</label>
+            <input
+              id="image-url"
+              value={form.ImageUrl}
+              onChange={(e) => setForm({ ...form, ImageUrl: e.target.value })}
+              placeholder="https://… o /products/archivo.jpg"
+              disabled={busy}
+            />
             <button className="button full" disabled={busy}>
               {busy
                 ? "Guardando…"
@@ -248,6 +286,9 @@ export default function AdminPage() {
                       <td className="muted">#{product.id}</td>
                       <td>
                         <strong>{product.nombre}</strong>
+                        <span className="table-category">
+                          {product.category?.nombre || "General"}
+                        </span>
                         <p className="table-description">
                           {product.descripcion || "Sin descripción"}
                         </p>

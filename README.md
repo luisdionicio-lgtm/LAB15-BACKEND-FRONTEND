@@ -1,65 +1,19 @@
-# Mini Marketplace
+# NEXO · Tech Marketplace
 
-Laboratorio 15 de Tecsup: conexión entre backend Express 5 y frontend Next.js con TypeScript. Los productos se guardan realmente en TiDB Cloud Starter mediante MySQL, mysql2 y Sequelize con TLS y validación de certificados.
+Laboratorio 15 y TAREA: Express 5 + Next.js 16 + TiDB Cloud (MySQL, Sequelize y TLS con certificados verificados). Catálogo editorial con fotografías de productos, categorías, búsqueda, orden, detalle y administración CRUD.
 
-## Alcance
+## Ejecutar
 
-Procedimiento principal del laboratorio, sin la sección TAREA: catálogo, detalle y administración con registro, edición y eliminación de productos. Las ilustraciones SVG pertenecen al frontend; no se agregan ImageUrl, categorías, usuarios ni roles. No se despliega en Render ni Vercel en esta etapa.
-
-## Requisitos
-
-Node.js 20.9 o superior, npm, una instancia TiDB Cloud Starter compatible con MySQL y acceso de red autorizado. Este proyecto se verificó con Node 26.12.1.
-
-## Estructura
-
-- `backend-marketplace/src/config/database.js`: Sequelize y TLS.
-- `backend-marketplace/src/models/Product.js`: modelo products.
-- `backend-marketplace/src/controllers/product.controller.js`: CRUD y validaciones.
-- `backend-marketplace/src/routes/products.js`: cinco endpoints.
-- `backend-marketplace/src/app.js` y `server.js`: middleware y arranque.
-- `backend-marketplace/database/schema.sql`: creación opcional de la base y tabla, compatible con el modelo.
-- `backend-marketplace/database/seed.sql`: cinco productos, carga repetible sin duplicar nombres.
-- `frontend-marketplace/app`: inicio, detalle y administración.
-- `frontend-marketplace/components`: navegación, pie e ilustraciones.
-- `docs`: pruebas y evidencias.
-
-## Configuración de TiDB Cloud
-
-Crear una instancia Starter MySQL con límite $0. Obtener host, puerto 4000 y usuario desde Connect. Generar y guardar la contraseña de forma privada. Autorizar la IP del equipo en TiDB Cloud. En SQL Editor ejecutar:
-
-```sql
-CREATE DATABASE IF NOT EXISTS marketplace_lab15;
-```
-
-Copiar los archivos de ejemplo:
-
-```bash
-cp backend-marketplace/.env.example backend-marketplace/.env
-cp frontend-marketplace/.env.example frontend-marketplace/.env.local
-```
-
-Completar en el backend DB_HOST, DB_PORT=4000, DB_NAME=marketplace_lab15, DB_USER, DB_PASSWORD, DB_SSL=true, PORT=3001 y FRONTEND_ORIGIN=http://localhost:3000. El frontend únicamente necesita NEXT_PUBLIC_API_URL=http://localhost:3001/api. Ninguna credencial de base de datos debe ir en el frontend.
-
-## Instalación y ejecución
-
-Terminal 1:
+Node.js 22 LTS y npm. Copiar `.env.example` de cada proyecto a `.env` (backend) y `.env.local` (frontend). Completar las credenciales de TiDB y generar un JWT_SECRET aleatorio de al menos 32 caracteres. Definir las cuentas de demostración mediante DEMO_ADMIN_EMAIL/PASSWORD y DEMO_CUSTOMER_EMAIL/PASSWORD: nunca se incluyen contraseñas reales en Git.
 
 ```bash
 cd backend-marketplace
 npm ci
+npm run seed
 npm run dev
 ```
 
-El arranque ejecuta `sequelize.authenticate()` y `sequelize.sync()` sin force ni alter. Después inicia el puerto 3001. Para insertar laptop, mouse, monitor, audífonos y teclado, desde otra terminal:
-
-```bash
-cd backend-marketplace
-npm run seed
-```
-
-El mismo `database/seed.sql` puede ejecutarse directamente en SQL Editor de TiDB Cloud con marketplace_lab15 seleccionado, una vez creada la tabla por Sequelize. Cada INSERT comprueba el nombre antes de insertar. La carga inicial no modifica productos existentes.
-
-Terminal 2:
+En otra terminal:
 
 ```bash
 cd frontend-marketplace
@@ -67,21 +21,28 @@ npm ci
 npm run dev
 ```
 
-Abrir http://localhost:3000 y http://localhost:3000/admin. El frontend usa fetch con cache no-store y el administrador actualiza la lista tras cada operación.
+Abrir http://localhost:3000. La migración de `database/prepare.js` crea roles, usuarios y categorías y agrega CategoryId/ImageUrl sin eliminar productos. `database/schema.sql` documenta las cuatro tablas y `seed.sql` carga cinco productos sin duplicar nombres. Los usuarios iniciales se crean solo si no existen; no se cambian sus contraseñas ni roles.
 
-## Endpoints y Thunder Client
+## Acceso y API
 
-| Método | Ruta | Respuesta esperada |
-| --- | --- | --- |
-| GET | /api/products | 200, listado |
-| GET | /api/products/:id | 200 o 404 |
-| POST | /api/products | 201 |
-| PUT | /api/products/:id | 200 o 404 |
-| DELETE | /api/products/:id | 200 o 404 |
+El registro público siempre crea CUSTOMER. Contraseñas bcrypt, JWT HS256 de dos horas, validación de usuario y rol actual contra TiDB en cada solicitud. El frontend conserva la sesión en cookie HttpOnly, SameSite=Lax y Secure en producción; el token no se expone a JavaScript ni localStorage. Proxy y páginas protegen las rutas, y Express verifica todos los permisos.
 
-Abrir `docs/pruebas.http` para consultar las solicitudes o importar `docs/marketplace.postman_collection.json` en Thunder Client. Crear primero un producto temporal, copiar el ID devuelto y usarlo en GET, PUT y DELETE. No asumir IDs consecutivos: TiDB puede reservar bloques de IDs. Los cuerpos POST y PUT incluyen nombre, precio y descripción; Content-Type: application/json.
+| Ruta | CUSTOMER | ADMIN |
+|---|---|---|
+| `/`, `/products/[id]` | Sí | Sí |
+| `/admin` | No | Sí |
+| GET `/api/products`, `/api/products/:id`, `/api/categories` | Sí | Sí |
+| POST/PUT/DELETE `/api/products` | No | Sí |
 
-## Verificación
+`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`. Para pruebas directas usar `Authorization: Bearer <token>`. POST/PUT aceptan nombre, precio, descripcion, CategoryId e ImageUrl (HTTPS o recurso `/products/`). GET `/api/products?category=1` filtra categorías.
+
+## Desplegar
+
+Backend Render Free: directorio `backend-marketplace`, build `npm ci --omit=dev`, start `npm start`, health `/health`. `render.yaml` documenta los parámetros. Guardar DB_*, JWT_SECRET y DEMO_* solamente en variables privadas de Render. Configurar FRONTEND_ORIGIN con el dominio exacto de Vercel; los orígenes ajenos reciben 403.
+
+Frontend Vercel: framework Next.js, directorio `frontend-marketplace`, API_URL y NEXT_PUBLIC_API_URL con la URL HTTPS del backend seguida de `/api`. El frontend usa un intermediario del mismo origen para proteger la cookie. No necesita claves de TiDB ni JWT_SECRET. Las instancias gratuitas de Render pueden tardar en despertar después de estar inactivas.
+
+## Validación
 
 ```bash
 cd backend-marketplace
@@ -91,23 +52,10 @@ npm run lint
 npm run build
 ```
 
-La prueba de integración realiza solicitudes HTTP y verifica con Sequelize la creación, actualización y eliminación en TiDB Cloud. Crea únicamente un registro temporal propio y lo elimina. Incluye validaciones 400 y respuestas 404. Los resultados se guardan en `docs/resultados-integracion.json`.
+La integración valida autenticación, matriz de permisos, registro CUSTOMER, categoría, imagen, CRUD, persistencia SQL, 400/401/403/404/409 y CORS. Usa registros temporales propios y los limpia. `TEST_API_URL` permite probar el backend desplegado y `TEST_FRONTEND_ORIGIN` su dominio autorizado. Resultados sin secretos en `docs/resultados-tarea.json`.
 
-## Solución de problemas
+## Evidencias y recursos
 
-- Credenciales ausentes: completar el .env del backend; nunca publicarlo.
-- Acceso denegado: revisar usuario completo, contraseña, base y permiso de IP en TiDB Cloud.
-- TLS: verificar reloj y certificados del equipo. No usar rejectUnauthorized=false.
-- Puerto ocupado: cerrar el proceso anterior o ajustar puertos y variables de ambos proyectos.
-- Catálogo no disponible: iniciar el backend antes del frontend y revisar NEXT_PUBLIC_API_URL.
-- CORS: usar localhost:3000; si cambia el origen local, ajustar FRONTEND_ORIGIN y reiniciar.
+El Word está en `docs/`; capturas de la etapa principal en `docs/capturas` y de la tarea en `docs/capturas-tarea`. Las contraseñas de demostración se entregan únicamente en el Word privado, nunca en la copia pública. Fotografías de fabricantes y fuentes en `frontend-marketplace/public/products/sources.json`, con uso académico. Portada generada para esta demostración; productos y precios son datos de prueba, sin pago ni compra real.
 
-## Repositorio
-
-https://github.com/luisdionicio-lgtm/LAB15-BACKEND-FRONTEND
-
-Los .gitignore excluyen .env, .env.local, node_modules, .next, compilaciones y logs. Se incluyen .env.example y package-lock.json para reproducir la instalación.
-
-## Evidencias
-
-[Word del laboratorio con capturas](docs/GLAB-S15-EAREVALO-2026-1-COMPLETADO.docx). Las capturas originales están en `docs/capturas`. Incluyen únicamente la configuración y consulta SQL en TiDB Cloud, pruebas CRUD en Thunder Client y el marketplace funcionando. El Word conserva los ejemplos de código de la guía original; se retiraron las capturas adicionales del código desarrollado.
+`.gitignore` excluye credenciales, dependencias, compilaciones, logs y ajustes locales. Se versionan los ejemplos vacíos y los archivos package-lock para reproducir la instalación.
